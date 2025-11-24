@@ -6,9 +6,6 @@ public class MainMenu
 {
     //private variables for various menus
 
-    
-
-
     //TODO: Inject Menu Dependencies
     public MainMenu()
     {
@@ -92,6 +89,14 @@ public class MainMenu
     {
         switch (choice)
         {
+            //TODO: Switch this to use Vehicle methods
+            //      - Add a Vehicle
+            //      - List Vehicles
+            //      - Get a single vehicle details
+            //      - Update a vehicle
+            //      - Remove a vehicle
+            //      - Save Vehicles to file
+            //      - Load Vehicles from file
             case 1:
                 ShowFormattedMessages();
                 break;
