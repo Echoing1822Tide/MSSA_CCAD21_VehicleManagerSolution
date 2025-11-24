@@ -1,4 +1,5 @@
-﻿using ConsoleHelpers;
+﻿using System.Collections;
+using ConsoleHelpers;
 using VehicleModels;
 
 namespace ConsoleAppProject.Menus;
@@ -17,7 +18,7 @@ public class MainMenu
         bool shouldContinue = true;
         while (shouldContinue)
         {
-            Console.Clear();
+            //Console.Clear();
 
             string[] menuOptions = GetMenuOptions();
 
@@ -57,6 +58,12 @@ public class MainMenu
                 break;
             case 2:
                 CarAndTruckTesting();
+                break;
+            case 3:
+                AddAVehicle();
+                break;
+            case 4:
+                ShowVehicles();
                 break;
             default:
                 return false;
@@ -103,6 +110,84 @@ public class MainMenu
 
         var truck1 = new Truck(2025, "Ford", "F150", 10, true, 8, 2000);
         Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Your Vehicle", truck1.ToString()));
+    }
+
+    private string[] GetCarOptions()   
+        {
+            return new string[] {
+            "Car",
+            "Truck"
+        };
+        }
+    
+
+    private void AddAVehicle()
+    {
+        string[] menuOptions = GetCarOptions();
+
+        var menuText = MenuGenerator.GenerateMenu("Car Selection Menu", "Please select a vehicle type", menuOptions, 40);
+
+        // Show menu and get user choice
+        
+        int year = InputHelpers.GetInputAsInt("What year is your car?", 1900, System.DateTime.Now.Year +1, false);
+        string make = InputHelpers.GetInputAsString("What is the make?", false);
+        string model = InputHelpers.GetInputAsString("What is the model?", false);
+        double mileage = InputHelpers.GetInputAsDouble("What is the mileage?", 0, 1000000, false);
+        bool isAutomatic = InputHelpers.GetInputAsBool("Is this automatic car?", false);
+
+        int choice = InputHelpers.GetInputAsInt(menuText, confirm: true, min: 1, max: menuOptions.Length);
+        switch (choice)
+        {
+            case 1:
+                //compose a new car:
+                bool isConvertible = InputHelpers.GetInputAsBool("Is this convertible?", false);
+                // BodyType bodyType
+
+                string[] names = Enum.GetNames(typeof(BodyType));
+                var menuTextBodyType = MenuGenerator.GenerateMenu("Body Type Selection", "Please select a body type", names, 40);
+                int choiceBodyType = InputHelpers.GetInputAsInt(menuTextBodyType, confirm: true, min: 1, max: menuOptions.Length);
+                BodyType bt ;
+                switch (choiceBodyType)
+                {
+                    case 1:
+                        bt = BodyType.Sedan;
+                        break;
+                    case 2:
+                        bt = BodyType.Coupe;
+                        break;
+                    case 3:
+                        bt = BodyType.Sports;
+                        break;
+                    case 4:
+                        bt = BodyType.SUV;
+                        break;
+                    case 5:
+                        bt = BodyType.CrossOver;
+                        break;
+                    case 6:
+                        bt = BodyType.Minivan;
+                        break;
+                    default:
+                        throw new InvalidOperationException("Invalid option");
+                }
+
+                Car car2 = new Car(year, make, model, mileage, isAutomatic, isConvertible, bt);
+
+                break;
+            case 2:
+                //Compose a new truck
+                break;
+            default:
+                throw new InvalidOperationException("No such vehicle type or bad input");
+        }
+  
+        //add the vehicle (car or truck or whatever) to the backing array
+        
+    }
+
+    private void ShowVehicles()
+    {
+        //TODO: List all the vehicles
     }
 
 
