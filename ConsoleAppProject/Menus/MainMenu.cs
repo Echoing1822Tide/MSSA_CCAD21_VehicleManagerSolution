@@ -1,4 +1,5 @@
 ﻿using ConsoleHelpers;
+using VehicleModels;
 
 namespace ConsoleAppProject.Menus;
 
@@ -11,25 +12,12 @@ public class MainMenu
     {
     }
 
-    private void ShowFormattedMessages()
-    {
-        var prompt = "What is your name?";
-        var response = InputHelpers.GetInputAsString(prompt);
-        Console.WriteLine(OutputHelpers.BoxedMessage(response, '*'));
-        Console.WriteLine(OutputHelpers.BoxedMessage(response, '-'));
-        string tooLong = "asdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdf";
-        Console.WriteLine(OutputHelpers.BoxedMessage(tooLong, '-'));
-        Console.WriteLine(new string('~', 40));
-
-        Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Welcome", response));
-    }
-
     private void ShowInputHelpers()
     {
         string prompt = "Please enter your favorite constant";
         double min = 0;
         double max = 100;
-        
+
         double result = InputHelpers.GetInputAsDouble(prompt, min, max, true);
         Console.WriteLine($"You entered {result}");
 
@@ -41,11 +29,11 @@ public class MainMenu
 
         prompt = "Would you like to continue?";
         bool boolResult = InputHelpers.GetInputAsBool(prompt, true);
-        Console.WriteLine($"continue: {(boolResult? "yes" : "no")}");
+        Console.WriteLine($"continue: {(boolResult ? "yes" : "no")}");
 
         var prompt2 = "IS C# the best language?";
         bool boolResult2 = InputHelpers.GetInputAsBool(prompt2);
-        Console.WriteLine($"give up: {(boolResult2? "yes" : "no")}");
+        Console.WriteLine($"give up: {(boolResult2 ? "yes" : "no")}");
 
         // String method
         var prompt3 = "What is your name?";
@@ -98,7 +86,7 @@ public class MainMenu
             //      - Save Vehicles to file
             //      - Load Vehicles from file
             case 1:
-                ShowFormattedMessages();
+                VehicleTest();
                 break;
             case 2:
                 ShowInputHelpers();
@@ -116,9 +104,29 @@ public class MainMenu
     private string[] GetMenuOptions()
     {
         return new string[] {
-            "Show formatted Messages",
+            "Vehicle Test",
             "Show Input Helpers",
             "Exit"
         };
     }
+
+    private void VehicleTest()
+    {
+        // Construct a vehicle and display it
+        var myVehicle = new Vehicle(2022, "Ford", "Maverick", 20000, true);
+        var myOtherVehicle = new Vehicle();
+
+        myOtherVehicle.Year = 2018;
+        myOtherVehicle.Make = "Chevy";
+        myOtherVehicle.Model = "Camaro";
+        myOtherVehicle.Mileage = 0.5;
+        myOtherVehicle.IsAutomatic = false;
+
+
+        Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Your Vehicle",myVehicle.ToString()));
+        Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Your Vehicle",myOtherVehicle.ToString()));
+    }
+
+
+
 }

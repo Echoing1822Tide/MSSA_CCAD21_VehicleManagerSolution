@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ConsoleHelpers\ConsoleHelpers.csproj" />
+    <ProjectReference Include="..\VehicleModels\VehicleModels.csproj" />
   </ItemGroup>
 
 </Project>
