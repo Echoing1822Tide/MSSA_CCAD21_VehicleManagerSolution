@@ -12,39 +12,6 @@ public class MainMenu
     {
     }
 
-    private void ShowInputHelpers()
-    {
-        string prompt = "Please enter your favorite constant";
-        double min = 0;
-        double max = 100;
-
-        double result = InputHelpers.GetInputAsDouble(prompt, min, max, true);
-        Console.WriteLine($"You entered {result}");
-
-        prompt = "Guess a number between 1 and 7";
-        int intMin = 1;
-        int intMax = 7;
-        int intResult = InputHelpers.GetInputAsInt(prompt, intMin, intMax, true);
-        Console.WriteLine($"You guessed {intResult}");
-
-        prompt = "Would you like to continue?";
-        bool boolResult = InputHelpers.GetInputAsBool(prompt, true);
-        Console.WriteLine($"continue: {(boolResult ? "yes" : "no")}");
-
-        var prompt2 = "IS C# the best language?";
-        bool boolResult2 = InputHelpers.GetInputAsBool(prompt2);
-        Console.WriteLine($"give up: {(boolResult2 ? "yes" : "no")}");
-
-        // String method
-        var prompt3 = "What is your name?";
-        string stringResult = InputHelpers.GetInputAsString(prompt3);
-        Console.WriteLine($"Hello {stringResult}!");
-
-        var prompt4 = "Enter your name again";
-        string stringResult2 = InputHelpers.GetInputAsString(prompt4, true);
-        Console.WriteLine($"Hello again {stringResult2}!");
-    }
-
     public async Task ShowAsync()
     {
         bool shouldContinue = true;
@@ -89,7 +56,7 @@ public class MainMenu
                 VehicleTest();
                 break;
             case 2:
-                ShowInputHelpers();
+                CarAndTruckTesting();
                 break;
             default:
                 return false;
@@ -105,7 +72,7 @@ public class MainMenu
     {
         return new string[] {
             "Vehicle Test",
-            "Show Input Helpers",
+            "Car and Truck Testing",
             "Exit"
         };
     }
@@ -123,9 +90,22 @@ public class MainMenu
         myOtherVehicle.IsAutomatic = false;
 
 
+
+
         Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Your Vehicle",myVehicle.ToString()));
         Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Your Vehicle",myOtherVehicle.ToString()));
     }
+
+    private void CarAndTruckTesting()
+    {
+        var car1 = new Car(2000, "Honda", "Civic", 1000, true, true, BodyType.Coupe);
+        Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Your Vehicle", car1.ToString()));
+
+        var truck1 = new Truck(2025, "Ford", "F150", 10, true, 8, 2000);
+        Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Your Vehicle", truck1.ToString()));
+    }
+
+
 
 
 

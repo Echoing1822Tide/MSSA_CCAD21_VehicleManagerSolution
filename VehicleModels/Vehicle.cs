@@ -16,13 +16,13 @@ public class Vehicle
 
     }
 
-    public Vehicle(int year, string make, string model, double mileage, bool IsAutomatic)
+    public Vehicle(int year, string make, string model, double mileage, bool isAnAutomatic)
     {
-        this.Year = year;
-        this.Make = make;
-        this.Model = model;
-        this.Mileage = mileage;
-        this.IsAutomatic = IsAutomatic;
+        Year = year;
+        Make = make;
+        Model = model;
+        Mileage = mileage;
+        IsAutomatic = isAnAutomatic;
     }
 
     // Methods
