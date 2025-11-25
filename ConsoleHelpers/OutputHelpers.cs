@@ -80,7 +80,7 @@ public class OutputHelpers
     //* SOME STRING HERE            *
     //*-----------------------------*
     //*******************************
-    public static string BoxedArrayWithTitle(string title, string[] items, int lineLength=80)
+    public static string BoxedArrayWithTitle(string title, Object[] items, int lineLength=80)
     {
         string separatorDashes = $"*{new string('-', lineLength - 2)}*";
         string separatorStars = new string('*', lineLength);
@@ -93,6 +93,10 @@ public class OutputHelpers
         int i = 0; 
         foreach(var item in items)
         {
+            if(item is null)
+            {
+                break;
+            }
             i++;
             //message top
             //sb.AppendLine(separatorDashes);
