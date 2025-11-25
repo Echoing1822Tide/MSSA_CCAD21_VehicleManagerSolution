@@ -1,0 +1,148 @@
+using ConsoleAppProject.Menus;
+using ConsoleHelpers;
+using VehicleModels;
+
+namespace ConsoleAppProject;
+
+public class Autolot
+{
+    public int VehicleCount{ get; set; }
+    private Vehicle[] allVehicles;
+    
+    //      - Add a Vehicle (done)
+    //      - List Vehicles (done)
+    //      - Get a single vehicle details
+    //      - Update a vehicle
+    //      - Remove a vehicle
+    //      - Save Vehicles to file
+    //      - Load Vehicles from file
+
+    public Autolot(int capacity = 10)
+    {
+        VehicleCount = 0;
+        allVehicles = new Vehicle[capacity];
+    }
+
+    //TODO: Add a vehicle should delegate the composition of a vehicle elsewhere
+    //      it's only job is to get a vehicle and put it in the right place in the array
+    public void AddAVehicle()
+    {
+        var newVehicle = CreateVehicle();
+        EnsureCapacity();
+        
+        allVehicles[VehicleCount++] = newVehicle;
+        
+        bool confirmation = InputHelpers.GetInputAsBool("Would you like to display all vehicles?");
+        if (confirmation)
+        {
+           ShowVehicles(); 
+        }
+    }
+
+    public void ShowVehicles()
+    {
+        Console.WriteLine(OutputHelpers.BoxedArrayWithTitle("All Vehicles", allVehicles));
+    }
+
+    private string[] GetCarOptions()   
+    {
+        return new string[] {
+            "Car",
+            "Truck"
+        };
+    }
+
+    private void EnsureCapacity()
+    {
+        if(VehicleCount >= allVehicles.Length)
+        {
+            Vehicle[] tempArray = new Vehicle[2 * allVehicles.Length];
+            for(int i = 0; i < allVehicles.Length; i++)
+            {
+                tempArray[i] = allVehicles[i];
+            }
+            allVehicles = tempArray;
+        }
+    }
+    private BodyType GetBodyType()
+    {
+        string[] names = Enum.GetNames(typeof(BodyType));
+        var menuTextBodyType = MenuGenerator.GenerateMenu("Body Type Selection", "Please select a body type", names, 40);
+        int choiceBodyType = InputHelpers.GetInputAsInt(menuTextBodyType, confirm: true, min: 1, max: names.Length);
+        BodyType bt ;
+        switch (choiceBodyType)
+        {
+            case 1:
+                bt = BodyType.Sedan;
+                break;
+            case 2:
+                bt = BodyType.Coupe;
+                break;
+            case 3:
+                bt = BodyType.Sports;
+                break;
+            case 4:
+                bt = BodyType.SUV;
+                break;
+            case 5:
+                bt = BodyType.CrossOver;
+                break;
+            case 6:
+                bt = BodyType.Minivan;
+                break;
+            case 7:
+                bt = BodyType.Wagon;
+                break;
+            case 8:
+                bt = BodyType.Hatchback;
+                break;
+            default:
+                throw new InvalidOperationException("Invalid option");
+        }
+        return bt;
+    }
+    private Vehicle CreateVehicle()
+    {
+        bool confirmation = true;
+        string[] menuOptions = GetCarOptions();
+        Vehicle newVehicle = new Vehicle();
+        
+        var menuText = MenuGenerator.GenerateMenu("Car Selection Menu", "Please select a vehicle type", menuOptions, 40);
+        do{
+            // Show menu and get user choice
+            int year = InputHelpers.GetInputAsInt("What year is your car?", 1900, System.DateTime.Now.Year +1, false);
+            string make = InputHelpers.GetInputAsString("What is the make?", false);
+            string model = InputHelpers.GetInputAsString("What is the model?", false);
+            double mileage = InputHelpers.GetInputAsDouble("What is the mileage?", 0, 1000000, false);
+            bool isAutomatic = InputHelpers.GetInputAsBool("Is this automatic car?", false);
+
+            int choice = InputHelpers.GetInputAsInt(menuText, confirm: true, min: 1, max: menuOptions.Length);
+            switch (choice)
+            {
+                case 1:
+                    //compose a new car:
+                    bool isConvertible = InputHelpers.GetInputAsBool("Is this convertible?", false);
+                    // BodyType bodyType
+                    var bt = GetBodyType();
+
+                    Car car2 = new Car(year, make, model, mileage, isAutomatic, isConvertible, bt);
+                    newVehicle = car2;
+                    break;
+                case 2:
+                    //Compose a new truck
+                    double bedLength = InputHelpers.GetInputAsDouble("Input the bed length of the truck");
+                    double payloadCapacity = InputHelpers.GetInputAsDouble("What is the payload capacity?");
+                    Truck newTruck = new Truck(year, make, model, mileage, isAutomatic, bedLength,payloadCapacity);
+                    newVehicle = newTruck;
+                    break;
+                default:
+                    throw new InvalidOperationException("No such vehicle type or bad input");
+            }
+
+            confirmation = InputHelpers.GetInputAsBool($"You are about to add the following vehicle:" + 
+                                                $"\n {newVehicle}");
+
+        } while(!confirmation);
+        return newVehicle;
+    }
+}
