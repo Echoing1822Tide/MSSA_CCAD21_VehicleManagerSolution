@@ -74,12 +74,16 @@ public class MainMenu
         return true;
     }
 
+
+
     //get menu options
     private string[] GetMenuOptions()
     {
         return new string[] {
             "Vehicle Test",
             "Car and Truck Testing",
+            "Add a vehicle",
+            "Show Vehicles",
             "Exit"
         };
     }
@@ -113,12 +117,12 @@ public class MainMenu
     }
 
     private string[] GetCarOptions()   
-        {
-            return new string[] {
+    {
+        return new string[] {
             "Car",
             "Truck"
         };
-        }
+    }
     
 
     private void AddAVehicle()
@@ -143,6 +147,10 @@ public class MainMenu
                 bool isConvertible = InputHelpers.GetInputAsBool("Is this convertible?", false);
                 // BodyType bodyType
 
+            
+                /*1. fix menu
+
+                */
                 string[] names = Enum.GetNames(typeof(BodyType));
                 var menuTextBodyType = MenuGenerator.GenerateMenu("Body Type Selection", "Please select a body type", names, 40);
                 int choiceBodyType = InputHelpers.GetInputAsInt(menuTextBodyType, confirm: true, min: 1, max: menuOptions.Length);
