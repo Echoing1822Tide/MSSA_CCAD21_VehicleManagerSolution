@@ -7,7 +7,7 @@ namespace ConsoleAppProject.Menus;
 public class MainMenu
 {
     //private variables for various menus
-    Vehicle[] allVehicles = new Vehicle[10];
+    Vehicle[] allVehicles = new Vehicle[10];   //off by one ==> 0, nothing else
     int vehCount = 0;
     //TODO: Inject Menu Dependencies
     public MainMenu()
@@ -174,6 +174,12 @@ public class MainMenu
                         case 6:
                             bt = BodyType.Minivan;
                             break;
+                        case 7:
+                            bt = BodyType.Wagon;
+                            break;
+                        case 8:
+                            bt = BodyType.Hatchback;
+                            break;
                         default:
                             throw new InvalidOperationException("Invalid option");
                     }
@@ -196,7 +202,7 @@ public class MainMenu
                                                 $"\n {newVehicle}");
 
         } while(!confirmation);
-
+        EnsureCapacity();
         allVehicles[vehCount++] = newVehicle;
         confirmation = InputHelpers.GetInputAsBool("Would you like to display all vehicles?");
         if (confirmation)
@@ -207,6 +213,18 @@ public class MainMenu
         //we need to be able to work with the vehicle here, regardless of type...
     }
 
+    private void EnsureCapacity()
+    {
+        if(vehCount >= allVehicles.Length)
+        {
+            Vehicle[] tempArray = new Vehicle[2 * allVehicles.Length];
+            for(int i = 0; i < allVehicles.Length; i++)
+            {
+                tempArray[i] = allVehicles[i];
+            }
+            allVehicles = tempArray;
+        }
+    }
     private void ShowVehicles()
     {
         //TODO: List all the vehicles
