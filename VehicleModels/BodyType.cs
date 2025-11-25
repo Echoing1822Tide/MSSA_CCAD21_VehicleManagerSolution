@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace VehicleModels;
 
 public enum BodyType
@@ -5,8 +7,11 @@ public enum BodyType
     Sedan,
     Coupe,
     Sports,
+    [Display(Name = "Sports Utility Vehicle")]
     SUV,
     CrossOver,
-    Minivan
+    Minivan,
+    Wagon,
+    Hatchback,
 
 }
