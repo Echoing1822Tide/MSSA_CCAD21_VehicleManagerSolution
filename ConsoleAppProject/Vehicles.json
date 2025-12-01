@@ -1,0 +1,52 @@
+[
+  {
+    "$type": "car",
+    "IsConvertible": false,
+    "BodyType": 0,
+    "Year": 2000,
+    "Make": "Ford",
+    "Model": "Taurus",
+    "Mileage": 40000,
+    "IsAutomatic": true
+  },
+  {
+    "$type": "truck",
+    "BedLength": 8.5,
+    "PayloadCapacity": 1500,
+    "Year": 2010,
+    "Make": "Ford",
+    "Model": "F150",
+    "Mileage": 25000,
+    "IsAutomatic": true
+  },
+  {
+    "$type": "car",
+    "IsConvertible": false,
+    "BodyType": 7,
+    "Year": 2016,
+    "Make": "Honda",
+    "Model": "Civic",
+    "Mileage": 120,
+    "IsAutomatic": true
+  },
+  {
+    "$type": "truck",
+    "BedLength": 7,
+    "PayloadCapacity": 2000,
+    "Year": 2015,
+    "Make": "Chevrolet",
+    "Model": "Silverado",
+    "Mileage": 60000,
+    "IsAutomatic": false
+  },
+  {
+    "$type": "car",
+    "IsConvertible": true,
+    "BodyType": 6,
+    "Year": 1997,
+    "Make": "Toyota",
+    "Model": "Camry",
+    "Mileage": 1000000,
+    "IsAutomatic": false
+  }
+]

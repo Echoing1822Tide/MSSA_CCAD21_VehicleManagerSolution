@@ -1,6 +1,11 @@
-﻿namespace VehicleModels;
+﻿using System.Text.Json.Serialization;
 
-public class Vehicle
+namespace VehicleModels;
+
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
+[JsonDerivedType(typeof(Car),"car")]
+[JsonDerivedType(typeof(Truck),"truck")]
+public abstract class Vehicle
 {
     // Properties
     public int Year { get; set; }

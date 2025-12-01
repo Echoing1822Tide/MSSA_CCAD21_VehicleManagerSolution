@@ -59,6 +59,12 @@ public class MainMenu
             case 4:
                 ccad21Lot.ShowVehicles();
                 break;
+            case 5:
+                ccad21Lot.SaveVehiclesToFile();
+                break;
+            case 6:
+                ccad21Lot.LoadVehiclesFromFile();
+                break;    
             default:
                 return false;
         }
@@ -76,6 +82,8 @@ public class MainMenu
             "Car and Truck Testing",
             "Add a vehicle",
             "Show Vehicles",
+            "Save Vehicles",
+            "Load Vehicles",
             "Exit"
         };
     }
@@ -83,8 +91,8 @@ public class MainMenu
     private void VehicleTest()
     {
         // Construct a vehicle and display it
-        var myVehicle = new Vehicle(2022, "Ford", "Maverick", 20000, true);
-        var myOtherVehicle = new Vehicle();
+        var myVehicle = new Car(2022, "Ford", "Maverick", 20000, true, false, BodyType.Hatchback);
+        var myOtherVehicle = new Car();
 
         myOtherVehicle.Year = 2018;
         myOtherVehicle.Make = "Chevy";

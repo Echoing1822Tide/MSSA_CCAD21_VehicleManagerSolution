@@ -1,3 +1,4 @@
+using System.Text.Json;
 using ConsoleAppProject.Menus;
 using ConsoleHelpers;
 using VehicleModels;
@@ -7,6 +8,7 @@ namespace ConsoleAppProject;
 public class Autolot
 {
     public int VehicleCount{ get; set; }
+    private string Path{ get; set;} = "Vehicles.json";
     private Vehicle[] allVehicles;
     
     //      - Add a Vehicle (done)
@@ -14,9 +16,19 @@ public class Autolot
     //      - Get a single vehicle details
     //      - Update a vehicle
     //      - Remove a vehicle
-    //      - Save Vehicles to file
-    //      - Load Vehicles from file
+    //      - Save Vehicles to file (if there are none, let's put 5 sample vehicles in the file)
+    //      - Load Vehicles from file (just load from the file we saved to, if there are none in the file, load the 5 sample vehicles)
+    //      - Search Vehicles by make/model/year/milage range
 
+    private List<Vehicle> DefaultVehicles => new List<Vehicle> {
+
+        new Car(2000, "Ford", "Taurus", 40000, true, false, BodyType.Sedan),
+        new Truck(2010, "Ford", "F150", 25000, true, 8.5, 1500),
+        new Car(2016, "Honda", "Civic", 120, true, false, BodyType.Hatchback),
+        new Truck(2015, "Chevrolet", "Silverado", 60000, false, 7, 2000),
+        new Car(1997, "Toyota", "Camry", 1000000, false, true, BodyType.Wagon)
+    };
+    
     public Autolot(int capacity = 10)
     {
         VehicleCount = 0;
@@ -105,7 +117,7 @@ public class Autolot
     {
         bool confirmation = true;
         string[] menuOptions = GetCarOptions();
-        Vehicle newVehicle = new Vehicle();
+        Vehicle newVehicle = new Car();
         
         var menuText = MenuGenerator.GenerateMenu("Car Selection Menu", "Please select a vehicle type", menuOptions, 40);
         do{
@@ -145,4 +157,46 @@ public class Autolot
         } while(!confirmation);
         return newVehicle;
     }
+    public void SaveVehiclesToFile()
+    {
+        if (allVehicles == null || allVehicles.Length == 0 || VehicleCount == 0)
+        {
+            allVehicles = DefaultVehicles.ToArray();  //allVehicles => Vehicle[] => Default Vehicles (count)
+            VehicleCount = allVehicles.Length; //DefaultVehicles.Count();
+        }
+        string json = JsonSerializer.Serialize(allVehicles, new JsonSerializerOptions 
+                                                    {WriteIndented = true});
+        File.WriteAllText(Path, json);
+    }
+
+    public void LoadVehiclesFromFile()
+    {
+        string vehicleJson = File.ReadAllText(Path);
+        /*
+        [
+            {
+                Year: 2000,
+                Make: "Ford"
+            },
+            {
+                Year: 2000,
+                Make: "Ford"
+            },
+            {
+                Year: 2000,
+                Make: "Ford"
+            },
+        ]
+        */
+
+        var tempVehicles = JsonSerializer.Deserialize<Vehicle[]>(vehicleJson);
+        if (tempVehicles == null || tempVehicles.Length == 0)
+        {
+            tempVehicles = DefaultVehicles.ToArray();
+        }
+        allVehicles = tempVehicles;
+        VehicleCount = tempVehicles.Length;
+    }
+
+   
 }
