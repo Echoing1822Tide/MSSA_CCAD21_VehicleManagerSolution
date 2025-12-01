@@ -22,11 +22,11 @@ public class Autolot
 
     private List<Vehicle> DefaultVehicles => new List<Vehicle> {
 
-        new Car(2000, "Ford", "Taurus", 40000, true, false, BodyType.Sedan),
-        new Truck(2010, "Ford", "F150", 25000, true, 8.5, 1500),
-        new Car(2016, "Honda", "Civic", 120, true, false, BodyType.Hatchback),
-        new Truck(2015, "Chevrolet", "Silverado", 60000, false, 7, 2000),
-        new Car(1997, "Toyota", "Camry", 1000000, false, true, BodyType.Wagon)
+        new Car("1GCEC14Z32Z307625", 2000, "Ford", "Taurus", 40000, true, false, BodyType.Sedan),
+        new Truck("2GCEC14Z32Z307625", 2010, "Ford", "F150", 25000, true, 8.5, 1500),
+        new Car("3GCEC14Z32Z307625",2016, "Honda", "Civic", 120, true, false, BodyType.Hatchback),
+        new Truck("4GCEC14Z32Z307625", 2015, "Chevrolet", "Silverado", 60000, false, 7, 2000),
+        new Car("5GCEC14Z32Z307625", 1997, "Toyota", "Camry", 1000000, false, true, BodyType.Wagon)
     };
     
     public Autolot(int capacity = 10)
@@ -122,6 +122,7 @@ public class Autolot
         var menuText = MenuGenerator.GenerateMenu("Car Selection Menu", "Please select a vehicle type", menuOptions, 40);
         do{
             // Show menu and get user choice
+            string vin = InputHelpers.GetInputAsString("What is the vin?", false);
             int year = InputHelpers.GetInputAsInt("What year is your car?", 1900, System.DateTime.Now.Year +1, false);
             string make = InputHelpers.GetInputAsString("What is the make?", false);
             string model = InputHelpers.GetInputAsString("What is the model?", false);
@@ -137,14 +138,14 @@ public class Autolot
                     // BodyType bodyType
                     var bt = GetBodyType();
 
-                    Car car2 = new Car(year, make, model, mileage, isAutomatic, isConvertible, bt);
+                    Car car2 = new Car(vin, year, make, model, mileage, isAutomatic, isConvertible, bt);
                     newVehicle = car2;
                     break;
                 case 2:
                     //Compose a new truck
                     double bedLength = InputHelpers.GetInputAsDouble("Input the bed length of the truck");
                     double payloadCapacity = InputHelpers.GetInputAsDouble("What is the payload capacity?");
-                    Truck newTruck = new Truck(year, make, model, mileage, isAutomatic, bedLength,payloadCapacity);
+                    Truck newTruck = new Truck(vin, year, make, model, mileage, isAutomatic, bedLength,payloadCapacity);
                     newVehicle = newTruck;
                     break;
                 default:
@@ -197,6 +198,21 @@ public class Autolot
         allVehicles = tempVehicles;
         VehicleCount = tempVehicles.Length;
     }
+    public void FindVehicle()
+    {
+        string input= InputHelpers.GetInputAsString("Please enter vehicle VIN you want to edit:", true);
+        for(int i=0; i<VehicleCount; i++)
+        {
+            var nextCar = allVehicles[i];
+        }
 
-   
+        //input = "235235322"
+        //input = "1GC2342356"
+
+        //how do I: Find the vehicle in allVehicles[] that has the matching VIN?
+
+        //or find out we don't have that car on the lot?
+    }
+
+  
 }

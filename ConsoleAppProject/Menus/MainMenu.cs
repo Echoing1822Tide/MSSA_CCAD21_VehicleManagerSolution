@@ -64,7 +64,10 @@ public class MainMenu
                 break;
             case 6:
                 ccad21Lot.LoadVehiclesFromFile();
-                break;    
+                break; 
+            case 7:
+                ccad21Lot.FindVehicle();
+                break;
             default:
                 return false;
         }
@@ -84,6 +87,7 @@ public class MainMenu
             "Show Vehicles",
             "Save Vehicles",
             "Load Vehicles",
+            "Find Vehicles",
             "Exit"
         };
     }
@@ -91,7 +95,7 @@ public class MainMenu
     private void VehicleTest()
     {
         // Construct a vehicle and display it
-        var myVehicle = new Car(2022, "Ford", "Maverick", 20000, true, false, BodyType.Hatchback);
+        var myVehicle = new Car("123456789",2022, "Ford", "Maverick", 20000, true, false, BodyType.Hatchback);
         var myOtherVehicle = new Car();
 
         myOtherVehicle.Year = 2018;
@@ -99,6 +103,7 @@ public class MainMenu
         myOtherVehicle.Model = "Camaro";
         myOtherVehicle.Mileage = 0.5;
         myOtherVehicle.IsAutomatic = false;
+        myOtherVehicle.VIN = "223456789";
 
         Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Your Vehicle",myVehicle.ToString()));
         Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Your Vehicle",myOtherVehicle.ToString()));
@@ -106,10 +111,10 @@ public class MainMenu
 
     private void CarAndTruckTesting()
     {
-        var car1 = new Car(2000, "Honda", "Civic", 1000, true, true, BodyType.Coupe);
+        var car1 = new Car("33456789", 2000, "Honda", "Civic", 1000, true, true, BodyType.Coupe);
         Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Your Vehicle", car1.ToString()));
 
-        var truck1 = new Truck(2025, "Ford", "F150", 10, true, 8, 2000);
+        var truck1 = new Truck("987654321", 2025, "Ford", "F150", 10, true, 8, 2000);
         Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Your Vehicle", truck1.ToString()));
     }
 }

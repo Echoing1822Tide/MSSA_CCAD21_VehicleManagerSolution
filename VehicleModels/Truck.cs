@@ -11,9 +11,9 @@ public class Truck: Vehicle
 
     }
 
-    public Truck (int year, string make, string model, double mileage, 
+    public Truck (string vin, int year, string make, string model, double mileage, 
                 bool isAutomatic, double bedLength, double payloadCapacity) 
-                :base(year, make, model, mileage, isAutomatic)
+                :base(vin,year, make, model, mileage, isAutomatic)
     {
         BedLength = bedLength;
         PayloadCapacity = payloadCapacity;
