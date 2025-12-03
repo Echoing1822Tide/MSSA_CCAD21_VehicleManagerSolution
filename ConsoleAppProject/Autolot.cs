@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Json;
 using ConsoleAppProject.Menus;
 using ConsoleHelpers;
@@ -198,21 +199,43 @@ public class Autolot
         allVehicles = tempVehicles;
         VehicleCount = tempVehicles.Length;
     }
-    public void FindVehicle()
+    public int FindVehicle()
     {
         string input= InputHelpers.GetInputAsString("Please enter vehicle VIN you want to edit:", true);
-        for(int i=0; i<VehicleCount; i++)
-        {
-            var nextCar = allVehicles[i];
-        }
-
+        Debug.WriteLine($"Looking for vehicle with VIN: {input}");
         //input = "235235322"
         //input = "1GC2342356"
 
-        //how do I: Find the vehicle in allVehicles[] that has the matching VIN?
+        //TODO: don't even look if there are no vehicles
+        if (VehicleCount <= 0)
+        {
+            Console.WriteLine("No vehicles in the lot");
+            return -1;
+        }
 
-        //or find out we don't have that car on the lot?
+        for(int i = 0; i < VehicleCount; i++)
+        {
+            //how do I: Find the vehicle in allVehicles[] that has the matching VIN?
+            //or find out we don't have that car on the lot?
+            var nextCar = allVehicles[i];
+
+            //how do I compare the next car to see if the VIN for the next car matches the vin we are looking for:
+            //input == the vin they are looking for
+            //nextCar => has a property called VIN
+            //how do I know if they are the same?
+            var currentCarVIN = nextCar.VIN;
+
+            Debug.WriteLine($"{currentCarVIN} == {input} | {currentCarVIN == input}");
+            //compare the two strings to see if they are equal:
+            if(currentCarVIN.Equals(input, StringComparison.OrdinalIgnoreCase))
+            {
+                 return i;
+            }
+
+            Debug.WriteLine($"Next Car: {nextCar}");
+        }
+
+        Console.WriteLine ($"Vehicle Not found with vin {input}");       
+        return -1;
     }
-
-  
 }

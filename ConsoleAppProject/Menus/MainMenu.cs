@@ -66,7 +66,15 @@ public class MainMenu
                 ccad21Lot.LoadVehiclesFromFile();
                 break; 
             case 7:
-                ccad21Lot.FindVehicle();
+                int matchIndex = ccad21Lot.FindVehicle();
+                if (matchIndex > 0)
+                {
+                    Console.WriteLine($"The vehicle is found at index: {matchIndex}");
+                }
+                else
+                {
+                    Console.WriteLine($"No match found for the vehicle");
+                }
                 break;
             default:
                 return false;
