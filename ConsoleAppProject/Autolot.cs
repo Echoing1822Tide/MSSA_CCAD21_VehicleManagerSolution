@@ -54,7 +54,7 @@ public class Autolot
 
     public void ShowVehicles()
     {
-        Console.WriteLine(OutputHelpers.BoxedArrayWithTitle("All Vehicles", allVehicles));
+        Console.WriteLine(OutputHelpers.BoxedArrayWithTitle("All Vehicles",allVehicles, VehicleCount, 80));
     }
 
     private string[] GetCarOptions()   
@@ -114,6 +114,7 @@ public class Autolot
         }
         return bt;
     }
+    
     private Vehicle CreateVehicle()
     {
         bool confirmation = true;
@@ -200,7 +201,7 @@ public class Autolot
         VehicleCount = tempVehicles.Length;
     }
 
-    public int FindVehicle()
+    public int FindVehicle(string prompt)
     {
         if (VehicleCount <= 0)
         {
@@ -208,7 +209,7 @@ public class Autolot
             return -1;
         }
 
-        string input= InputHelpers.GetInputAsString("Please enter vehicle VIN you want to edit:", true);
+        string input= InputHelpers.GetInputAsString(prompt,true);
         Debug.WriteLine($"Looking for vehicle with VIN: {input}");
         //input = "235235322"
         //input = "1GC2342356"
@@ -243,7 +244,7 @@ public class Autolot
     {
         //get information: VIN Number
         //reusing the search logic
-        int index = FindVehicle();  //-1 || >=0
+        int index = FindVehicle("Please enter the VIN# for the vehicle you would like to see");  //-1 || >=0
 
         if (index <= -1 || index >= allVehicles.Length)
         {
@@ -270,6 +271,76 @@ public class Autolot
         //     //nothing to do, no match that's valid
         //     return;
         // }
+        
+    }
+    public void RemoveVehicle()
+    {
+        var index = FindVehicle("Please enter the VIN# for the vehicle you would like to remove");
+
+        Vehicle toRemove = allVehicles[index];
+
+
+        //shift all cars to the left 
+        for(int i = index; i<VehicleCount-1; i++)
+        {
+            //Set value of current index to the value of next index
+            //temp save then overwrite
+            
+            allVehicles[i] = allVehicles[i+1];
+        }
+        VehicleCount--;
+        Console.WriteLine($"Hoozah! Your vehicle VIN: {toRemove.VIN} has been removed... -__- Or Has It...");
+    }
+
+    public void EditVehicle()
+    {
+        int index = FindVehicle("Please enter the VIN# for the vehicle you would like to edit");  //-1 || >=0
+
+        if (index <= -1 || index >= allVehicles.Length)
+        {
+            return;  //gest out of the method early
+        }
+
+        Vehicle toEdit = allVehicles[index];
+
+        toEdit.VIN = GetEditValue("VIN", toEdit.VIN);
+
+        string newYearString = GetEditValue("Year", toEdit.Year.ToString());
+        int newYear;
+        bool success = int.TryParse(newYearString, out newYear);
+        if (success)
+        {
+            if (newYear >= 1900 && newYear <= DateTime.Now.Year + 1)
+            {
+                toEdit.Year = newYear;
+            }
+        }
+
+
+        toEdit.Make = GetEditValue("Make", toEdit.Make);
+        toEdit.Model = GetEditValue("Model", toEdit.Model);
+
+        string newMileageString = GetEditValue("Mileage", toEdit.Mileage.ToString());
+        double newMileage;
+        success = double.TryParse(newMileageString, out newMileage);
+        if (success)
+        {
+            if (newMileage >= 0 && newYear <= 99999999.0)
+            {
+                toEdit.Mileage = newMileage;
+            }
+        }
     
+        toEdit.IsAutomatic = InputHelpers.GetInputAsBool("Is the car automatic?");
+    }
+
+    private string GetEditValue(string fieldName, string currentValue)
+    {
+        string newValue = InputHelpers.GetInputAsString($"Enter New {fieldName} or press Enter to keep {currentValue}");
+        if (!string.IsNullOrWhiteSpace(newValue))
+        {
+            return newValue;
+        }
+        return currentValue;
     }
 }

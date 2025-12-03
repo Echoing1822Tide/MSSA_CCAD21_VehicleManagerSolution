@@ -67,16 +67,16 @@ public class MainMenu
                 break; 
             case 7:
                 //this should technically be private
-                ccad21Lot.FindVehicle();
+                ccad21Lot.FindVehicle("Please enter the VIN# for the vehicle you would like to find");
                 break;
             case 8:
                 ccad21Lot.ShowVehicle();
                 break;
             case 9:
-                //ccad21Lot.EditVehicle();
+                ccad21Lot.EditVehicle();
                 break;
             case 10:
-                //ccad21Lot.RemoveVehicle();
+                ccad21Lot.RemoveVehicle();
                 break;
             default:
                 return false;
