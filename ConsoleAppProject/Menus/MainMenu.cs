@@ -66,15 +66,17 @@ public class MainMenu
                 ccad21Lot.LoadVehiclesFromFile();
                 break; 
             case 7:
-                int matchIndex = ccad21Lot.FindVehicle();
-                if (matchIndex > 0)
-                {
-                    Console.WriteLine($"The vehicle is found at index: {matchIndex}");
-                }
-                else
-                {
-                    Console.WriteLine($"No match found for the vehicle");
-                }
+                //this should technically be private
+                ccad21Lot.FindVehicle();
+                break;
+            case 8:
+                //ccad21Lot.ShowsVehicle();
+                break;
+            case 9:
+                //ccad21Lot.EditVehicle();
+                break;
+            case 10:
+                //ccad21Lot.RemoveVehicle();
                 break;
             default:
                 return false;
@@ -96,6 +98,9 @@ public class MainMenu
             "Save Vehicles",
             "Load Vehicles",
             "Find Vehicles",
+            "Show Vehicle",
+            "Edit Vehicle",
+            "Remove Vehicle",
             "Exit"
         };
     }

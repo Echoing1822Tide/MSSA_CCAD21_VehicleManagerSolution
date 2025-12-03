@@ -199,6 +199,7 @@ public class Autolot
         allVehicles = tempVehicles;
         VehicleCount = tempVehicles.Length;
     }
+
     public int FindVehicle()
     {
         string input= InputHelpers.GetInputAsString("Please enter vehicle VIN you want to edit:", true);
@@ -229,13 +230,16 @@ public class Autolot
             //compare the two strings to see if they are equal:
             if(currentCarVIN.Equals(input, StringComparison.OrdinalIgnoreCase))
             {
+                DisplayVehicleById(i);   
                  return i;
             }
 
             Debug.WriteLine($"Next Car: {nextCar}");
         }
 
-        Console.WriteLine ($"Vehicle Not found with vin {input}");       
+        Console.WriteLine ($"Vehicle Not found with vin {input}");    
+
+        
         return -1;
     }
 }
