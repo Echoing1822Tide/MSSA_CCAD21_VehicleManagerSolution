@@ -70,7 +70,7 @@ public class MainMenu
                 ccad21Lot.FindVehicle();
                 break;
             case 8:
-                //ccad21Lot.ShowVehicle();
+                ccad21Lot.ShowVehicle();
                 break;
             case 9:
                 //ccad21Lot.EditVehicle();

@@ -202,18 +202,17 @@ public class Autolot
 
     public int FindVehicle()
     {
-        string input= InputHelpers.GetInputAsString("Please enter vehicle VIN you want to edit:", true);
-        Debug.WriteLine($"Looking for vehicle with VIN: {input}");
-        //input = "235235322"
-        //input = "1GC2342356"
-
-        //TODO: don't even look if there are no vehicles
         if (VehicleCount <= 0)
         {
             Console.WriteLine("No vehicles in the lot");
             return -1;
         }
 
+        string input= InputHelpers.GetInputAsString("Please enter vehicle VIN you want to edit:", true);
+        Debug.WriteLine($"Looking for vehicle with VIN: {input}");
+        //input = "235235322"
+        //input = "1GC2342356"
+    
         for(int i = 0; i < VehicleCount; i++)
         {
             //how do I: Find the vehicle in allVehicles[] that has the matching VIN?
@@ -230,13 +229,47 @@ public class Autolot
             //compare the two strings to see if they are equal:
             if(currentCarVIN.Equals(input, StringComparison.OrdinalIgnoreCase))
             {
+                // Console.WriteLine(OutputHelpers.BoxedMessageWithTitle("Vehicle Details", nextCar.ToString()));
                 return i;
             }
 
             Debug.WriteLine($"Next Car: {nextCar}");
         }
-
+        
         Console.WriteLine ($"Vehicle Not found with vin {input}");    
         return -1;
+    }
+    public void ShowVehicle()
+    {
+        //get information: VIN Number
+        //reusing the search logic
+        int index = FindVehicle();  //-1 || >=0
+
+        if (index <= -1 || index >= allVehicles.Length)
+        {
+            return;  //gest out of the method early
+        }
+        // else
+        // {
+            //if index is > allVehicles.length then we have a problem
+            //returns the integer index of the matching vehicle in the allVehicles array
+        Vehicle found = allVehicles[index];
+        Console.WriteLine("We found the vehicle you were searching for."); 
+        Console.WriteLine(
+        OutputHelpers.BoxedMessageWithTitle("Vehicle Details", found.ToString()));
+        //}
+
+        // if (index >= 0 && index < allVehicles.Length)
+        // {
+        //     Vehicle found = allVehicles[index];
+        //     Console.WriteLine("We found the vehicle you were searching for."); 
+        //     //display the vehicle to the user
+        // }
+        // else
+        // {
+        //     //nothing to do, no match that's valid
+        //     return;
+        // }
+    
     }
 }
