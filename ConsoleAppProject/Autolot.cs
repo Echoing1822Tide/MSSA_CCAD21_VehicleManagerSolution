@@ -325,7 +325,7 @@ public class Autolot
         success = double.TryParse(newMileageString, out newMileage);
         if (success)
         {
-            if (newMileage >= 0 && newYear <= 99999999.0)
+            if (newMileage >= 0 && newMileage <= 99999999.0)
             {
                 toEdit.Mileage = newMileage;
             }
